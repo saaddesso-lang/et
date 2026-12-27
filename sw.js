@@ -1,4 +1,4 @@
-const C="finance-754927ca71",FILES=["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const C="finance-ff7751d6fd",FILES=["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("finance-")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const keep=(q,r)=>{if(r.ok||r.type==="opaque"){const c=r.clone();caches.open(C).then(k=>k.put(q,c))}return r};

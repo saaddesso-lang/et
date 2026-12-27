@@ -35,7 +35,7 @@ nav button[aria-current]{color:#fff;font-weight:600}
 #top{background:var(--navy);color:#fff}
 .wrap{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 #bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:10px}
-#bar b{font-size:19px}#bar>:first-child{margin-inline-end:auto}#bar{flex-wrap:wrap}#bar button{color:#fff;border:1px solid #ffffff55}
+#bar b{font-size:19px}#bar .get{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#ffd94a;color:#101418;font-weight:700;text-decoration:none}#bar>:first-child{margin-inline-end:auto}#bar{flex-wrap:wrap}#bar button{color:#fff;border:1px solid #ffffff55}
 .mon{display:flex;align-items:center;gap:2px}.mon button{padding:0 11px}.mon strong{min-width:112px;text-align:center}
 .hero{padding-block:18px 34px;display:grid;gap:18px}
 .hero .big{font-size:clamp(38px,10vw,60px);font-weight:700;line-height:1.1;display:block}
@@ -78,7 +78,7 @@ dialog h2,dialog .f.wide,dialog .act,dialog .err{grid-column:1/-1}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 4px;text-align:start;border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--tealt);font-weight:600}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 @media(max-width:859px){
-#bar{gap:6px}#bar button{padding:0 9px;font-size:14px}.mon button{padding:0 7px!important}.mon strong{min-width:0;font-size:14px;padding-inline:4px}
+#bar{gap:6px}#bar button,#bar .get{padding:0 9px;font-size:14px}#bar .get svg{width:17px;height:17px}.mon button{padding:0 7px!important}.mon strong{min-width:0;font-size:14px;padding-inline:4px}
 main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 nav{position:fixed;bottom:0;inset-inline:0;background:var(--navy);padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr)}
 nav button{flex-direction:column;justify-content:center;gap:1px;height:62px;padding:0;font-size:13px;border-radius:0}nav .dk{display:none}
@@ -269,7 +269,7 @@ const payFor=o=>{if(o.k==='debt')add('tx',{type:o.dir==='owe'?'debt':'collect',l
  else add('tx',{type:'expense',name:o.name,amt:o.amt,cat:o.cat||BT[o.kind]?.[2]||'other',how:o.how||'card'},o.id)};
 
 /* ---------- views ---------- */
-const I={dash:'M3 12l9-8 9 8M6 10v10h12V10',tx:'M4 7h13l-3-3M20 17H7l3 3',debts:'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',fines:'M5 16v3M19 16v3M4 16h16v-4l-2-5H6l-2 5zM7 13h.01M17 13h.01',bills:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',subs:'M20 11a8 8 0 10-2 6M20 5v6h-6',plan:'M12 3v18M3 12h18M12 3a9 9 0 100 18 9 9 0 000-18',prefs:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',add:'M12 5v14M5 12h14',more:'M4 7h16M4 12h16M4 17h16',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7'};
+const I={dash:'M3 12l9-8 9 8M6 10v10h12V10',tx:'M4 7h13l-3-3M20 17H7l3 3',debts:'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',fines:'M5 16v3M19 16v3M4 16h16v-4l-2-5H6l-2 5zM7 13h.01M17 13h.01',bills:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',subs:'M20 11a8 8 0 10-2 6M20 5v6h-6',plan:'M12 3v18M3 12h18M12 3a9 9 0 100 18 9 9 0 000-18',prefs:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',add:'M12 5v14M5 12h14',down:'M12 4v11M7 11l5 5 5-5M5 20h14',more:'M4 7h16M4 12h16M4 17h16',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7'};
 I.debts='M3 7h18v11H3zM3 11h18M7 15h4';I.plan='M12 3a9 9 0 109 9M12 8a4 4 0 104 4M12 12l8-8';
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const V={dash:['الرئيسية','Overview'],tx:['الحركات','Transactions'],debts:['الديون','Debts'],fines:['المخالفات','Traffic fines'],bills:['السكن والالتزامات','Rent & commitments'],subs:['الاشتراكات','Subscriptions'],plan:['الميزانية والأهداف','Budget & goals'],prefs:['الإعدادات','Preferences']};
@@ -331,7 +331,7 @@ function render(){const s=S();ar=s.lang!=='en';const R=document.documentElement;
  document.title='ET';
  const nb=(v,c='')=>`<button class="${c}" data-v="${v}"${v===view?' aria-current="page"':''}>${ic(v)}<span>${lab(V,v)}</span></button>`,sub=!['dash','tx','debts'].includes(view);
  $('nav').innerHTML=nb('dash')+nb('tx')+`<button class="add" data-a="new-tx" aria-label="${x('إضافة حركة','Add transaction')}">${ic('add')}<span>${x('إضافة حركة','Add transaction')}</span></button>`+nb('debts')+`<button class="mb" data-a="more"${sub?' aria-current="page"':''}>${ic('more')}<span>${x('المزيد','More')}</span></button>`+['fines','bills','subs','plan','prefs'].map(v=>nb(v,'dk')).join('');
- $('bar').innerHTML=(view==='dash'?monPick():`<b>ET</b>`)+(web&&!alone()?`<button data-a="install">${x('تنزيل التطبيق','Get the app')}</button>`:'')+`<button data-a="lang" lang="${x('en','ar')}">${x('English','العربية')}</button>`;
+ $('bar').innerHTML=(view==='dash'?monPick():`<b>ET</b>`)+(web?alone()?'':`<button class="get" data-a="install">${ic('down')}${x('تنزيل التطبيق','Get the app')}</button>`:`<a class="get" href="https://saaddesso-lang.github.io/et/" target="_blank" rel="noopener">${ic('down')}${x('تنزيل التطبيق','Get the app')}</a>`)+`<button data-a="lang" lang="${x('en','ar')}">${x('English','العربية')}</button>`;
  $('hero').innerHTML=view==='dash'?hero():'';
  if(view==='tx'&&document.activeElement?.id==='q'){$('list').innerHTML=txList();return}
  $('main').innerHTML=VIEW[view]()}
